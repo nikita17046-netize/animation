@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced CSS Practical</title>
+
+<style>
+/* ================= COMMON STYLE ================= */
+body{
+  font-family: Arial, sans-serif;
+  background:#f3f4f6;
+  padding:20px;
+}
+
+h1{
+  text-align:center;
+  margin-bottom:30px;
+}
+
+/* one question per row */
+.container{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:20px;
+}
+
+/* question box */
+.box{
+  background:#ffffff;
+  border:1px solid #d1d5db;
+  border-radius:12px;
+  padding:25px;
+  transition:0.3s;
+}
+
+.box:hover{
+  box-shadow:0 8px 20px rgba(0,0,0,0.15);
+  transform:translateY(-4px);
+}
+
+h2{
+  margin-bottom:8px;
+}
+
+p{
+  font-size:14px;
+  margin-bottom:15px;
+  color:#374151;
+}
+
+/* ================================================= */
+/* Q1 ROTATE ON HOVER                                */
+/* ================================================= */
+.rotate-box{
+  width:100px;
+  height:100px;
+  background:green;
+  transition:0.6s;
+}
+.rotate-box:hover{
+  transform:rotate(180deg);
+}
+
+/* ================================================= */
+/* Q2 FLEX VS GRID                                   */
+/* ================================================= */
+.flex-demo{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.grid-demo{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(80px,1fr));
+  gap:20px;
+}
+
+.item{
+  background:#d689ee;
+  padding:10px;
+  text-align:center;
+}
+
+/* ================================================= */
+/* Q3 JUSTIFY CONTENT                                */
+/* ================================================= */
+.justify{
+  display:flex;
+  border:1px dashed gray;
+  margin:5px 0;
+  flex-wrap:wrap;
+}
+
+/* ================================================= */
+/* Q4 TEXT STROKE                                    */
+/* ================================================= */
+.stroke{
+  font-size:clamp(24px,5vw,36px);
+  color:transparent;
+  -webkit-text-stroke:2px orange;
+}
+
+/* ================================================= */
+/* Q5 CSS COLUMNS                                    */
+/* ================================================= */
+.columns{
+  column-count:3;
+  column-gap:20px;
+}
+
+/* ================================================= */
+/* Q6 CSS HYPHENS                                    */
+/* ================================================= */
+.hyphen{
+  width:200px;
+  max-width:100%;
+  hyphens:auto;
+  border:1px solid #ccc;
+  padding:10px;
+}
+
+/* ================================================= */
+/* Q7 TRANSFORM ORIGIN                               */
+/* ================================================= */
+.origin{
+  width:80px;
+  height:80px;
+  background:purple;
+  animation:spin 2s infinite linear;
+  transform-origin:top left;
+}
+@keyframes spin{
+  to{transform:rotate(360deg);}
+  /* 50%{transform:rotate(360deg);} */
+    /* 100%{transform:rotate(0deg);} */
+}
+
+/* ================================================= */
+/* Q8 CSS TRANSFORMS                                 */
+/* ================================================= */
+.transform-demo{
+  width:100px;
+  height:100px;
+  background:red;
+  transition:0.5s;
+}
+.transform-demo:hover{
+  transform:
+    translate(20px,10px)
+    rotate(20deg)
+    scale(1.2)
+    skewX(10deg)
+    skewY(5deg);
+}
+
+/* ================================================= */
+/* Q9 3D ROTATION                                    */
+/* ================================================= */
+.cube{
+  width:80px;
+  height:80px;
+  background:skyblue;
+  animation:rotate3d 3s infinite linear;
+  transform-style:preserve-3d;
+}
+@keyframes rotate3d{
+  to{transform:rotateY(360deg);}
+}
+
+/* ================================================= */
+/* Q10 CSS TRANSITION                                */
+/* ================================================= */
+.transition-box{
+  width:100px;
+  height:100px;
+  background:blue;
+  transition:background 1s ease-in-out, transform 1s ease-in-out 0.3s;
+}
+.transition-box:hover{
+  background:green;
+  transform:scale(1.2) rotate(10deg);
+}
+
+/* ================================================= */
+/* Q11 MOVING ANIMATION                              */
+/* ================================================= */
+.move{
+  width:60px;
+  height:60px;
+  background:rgb(0, 238, 255);
+  position:relative;
+  animation:moveBox 4s infinite;
+}
+@keyframes moveBox{
+  0%{left:0;}
+  50%{left:120px; transform:rotate(180deg);}
+  100%{left:0;}
+}
+
+/* ================================================= */
+/* Q12 Z-INDEX                                       */
+/* ================================================= */
+.zwrap{
+  position:relative;
+  height:120px;
+}
+.z{
+  width:80px;
+  height:80px;
+  position:absolute;
+}
+.z1{
+  background:red;
+  left:20px;
+  top:20px;
+  z-index:1;
+}
+.z2{
+  background:blue;
+  left:40px;
+  top:40px;
+  z-index:2;
+}
+
+/* ================================================= */
+/* Q13 FONT UNITS                                    */
+/* ================================================= */
+.units p:nth-child(1){font-size:16px;}
+.units p:nth-child(2){font-size:1.5em;}
+.units p:nth-child(3){font-size:1.5rem;}
+.units p:nth-child(4){font-size:10mm;}
+.units p:nth-child(5){font-size:0.3in;}
+.units p:nth-child(6){font-size:12pt;}
+.units p:nth-child(7){font-size:1cm;}
+
+/* ================================================= */
+/* Q14 RESPONSIVE PRODUCTS                           */
+/* ================================================= */
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:10px;
+}
+.card{
+  background:#e5e7eb;
+  padding:15px;
+  text-align:center;
+}
+
+/* ================= RESPONSIVE ================= */
+
+/* Tablet */
+@media (max-width:768px){
+  body{padding:15px;}
+  .columns{column-count:2;}
+}
+
+/* Mobile */
+@media (max-width:480px){
+  body{padding:10px;}
+  h1{font-size:22px;}
+  .columns{column-count:1;}
+  .rotate-box,
+  .transform-demo,
+  .transition-box{
+    width:80px;
+    height:80px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Advanced CSS Practical</h1>
+
+<div class="container">
+
+<div class="box">
+<h2>1. Rotate on Hover</h2>
+<p>Hover karne par div rotate hota hai.</p>
+<div class="rotate-box"></div>
+</div>
+
+<div class="box">
+<h2>2. Flex vs Grid</h2>
+<div class="flex-demo">
+  <div class="item">Flex</div>
+  <div class="item">Flex</div>
+  <div class="item">Flex</div>
+</div><br>
+<div class="grid-demo">
+  <div class="item">Grid</div>
+  <div class="item">Grid</div>
+  <div class="item">Grid</div>
+</div>
+</div>
+
+<div class="box">
+<h2>3. Justify Content</h2>
+<div class="justify" style="justify-content:flex-start"><div class="item">A</div></div>
+<div class="justify" style="justify-content:center"><div class="item">A</div></div>
+<div class="justify" style="justify-content:flex-end"><div class="item">A</div></div>
+<div class="justify" style="justify-content:space-between"><div class="item">A</div><div class="item">B</div></div>
+<div class="justify" style="justify-content:space-around"><div class="item">A</div><div class="item">B</div></div>
+<div class="justify" style="justify-content:space-evenly"><div class="item">A</div><div class="item">B</div></div>
+</div>
+
+<div class="box">
+<h2>4. Text Stroke</h2>
+<p class="stroke">Text Stroke</p>
+</div>
+
+<div class="box">
+<h2>5. CSS Columns</h2>
+<p class="columns">This paragraph is divided into multiple columns using CSS.</p>
+</div>
+
+<div class="box">
+<h2>6. CSS Hyphens</h2>
+<p class="hyphen">Extraordinarycharacteristicsdemonstration</p>
+</div>
+
+<div class="box">
+<h2>7. Transform Origin</h2>
+<div class="origin"></div>
+</div>
+
+<div class="box">
+<h2>8. CSS Transforms</h2>
+<div class="transform-demo"></div>
+</div>
+
+<div class="box">
+<h2>9. 3D Rotation</h2>
+<div class="cube"></div>
+</div>
+
+<div class="box">
+<h2>10. CSS Transition</h2>
+<div class="transition-box"></div>
+</div>
+
+<div class="box">
+<h2>11. Moving Animation</h2>
+<div class="move"></div>
+</div>
+
+<div class="box">
+<h2>12. Z-Index</h2>
+<div class="zwrap">
+  <div class="z z1"></div>
+  <div class="z z2"></div>
+</div>
+</div>
+
+<div class="box">
+<h2>13. Font Units</h2>
+<div class="units">
+<p>px</p><p>em</p><p>rem</p><p>mm</p><p>in</p><p>pt</p><p>cm</p>
+</div>
+</div>
+
+<div class="box">
+<h2>14. Responsive Products</h2>
+<div class="products">
+  <div class="card">Product 1</div>
+  <div class="card">Product 2</div>
+  <div class="card">Product 3</div>
+</div>
+</div>
+
+</div>
+</body>
+</html>
